@@ -1,0 +1,171 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dan ❤️ Emily</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #0b0b0b;
+  color: white;
+  text-align: center;
+}
+
+.slide {
+  display: none;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.active {
+  display: block;
+}
+
+img {
+  max-width: 100%;
+  border-radius: 16px;
+  margin: 20px 0;
+}
+
+button {
+  padding: 16px 22px;
+  font-size: 18px;
+  border-radius: 14px;
+  border: none;
+  margin: 10px;
+  cursor: pointer;
+}
+
+.good {
+  background: linear-gradient(135deg, #ff4d6d, #ff8fab);
+  color: white;
+  box-shadow: 0 0 20px rgba(255,77,109,0.6);
+}
+
+.bad {
+  background: #333;
+  color: #777;
+}
+
+.jumpy {
+  position: absolute;
+}
+
+.heart {
+  font-size: 80px;
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="slide active" id="page1">
+  <h1>Hi Emily 👋</h1>
+  <h2>Welcome to my Valentine’s Day proposal</h2>
+  <img src="https://i.imgur.com/0r9O1Dd.jpeg">
+</div>
+
+<!-- PAGE 2 -->
+<div class="slide" id="page2">
+  <h2>Quick question…</h2>
+  <h1>Do you have plans on February 14th?</h1>
+
+  <button class="good" onclick="free()">Nope, I’m totally free</button><br>
+  <button class="bad" onclick="tryAgain()">Yeah, I’ve already got plans :(</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="slide" id="page3">
+  <h2>Can you see yourself riding on the back of my motorcycle to our date?</h2>
+  <img src="https://i.imgur.com/EkYCqmg.jpeg">
+  <p>⬆️⬆️⬆️ THIS COULD BE YOU ⬆️⬆️⬆️</p>
+
+  <button class="good" onclick="next()">Yes, motorbike riders are hot</button><br>
+  <button class="good" onclick="next()">Obviously, I feel so safe with you</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="slide" id="page4">
+  <h2>If you play your cards right…</h2>
+  <h1>I might let you touch me inappropriately 😏</h1>
+  <img src="https://i.imgur.com/y2vb7bS.jpeg">
+
+  <button class="good" onclick="next()">Man I hope I play them right</button><br>
+  <button class="good" onclick="next()">Fuck yeah, can’t wait</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="slide" id="page5">
+  <h2>So there’s really only one thing left to ask…</h2>
+  <div class="heart">❤️</div>
+  <h1>Will you be my Valentine?</h1>
+
+  <button class="good" onclick="next()">YES!!!</button>
+  <button class="bad jumpy" id="nope">No</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="slide" id="page6">
+  <h1>🎉 CONGRATULATIONS 🎉</h1>
+  <h2>I’m so excited ❤️ I can’t wait for our Valentine’s date</h2>
+  <img src="https://i.imgur.com/h0yABrD.jpeg">
+</div>
+
+<audio id="ominous" src="https://assets.mixkit.co/music/preview/mixkit-dark-suspense-logic-110.mp3"></audio>
+<audio id="romantic" src="https://assets.mixkit.co/music/preview/mixkit-romantic-love-126.mp3"></audio>
+
+<script>
+let current = 1;
+
+setTimeout(() => {
+  goTo(2);
+}, 6000);
+
+function goTo(n) {
+  document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+  document.getElementById('page' + n).classList.add('active');
+  current = n;
+
+  if (n === 2) document.getElementById('ominous').play();
+  if (n === 5) document.getElementById('romantic').play();
+}
+
+function free() {
+  goTo(3);
+}
+
+function tryAgain() {
+  const p1 = document.getElementById('page1');
+  p1.innerHTML += "<h1 style='color:red;'>TRY AGAIN</h1>";
+  setTimeout(() => location.reload(), 1000);
+}
+
+function next() {
+  goTo(current + 1);
+}
+
+// Jumpy no button
+const no = document.getElementById('nope');
+no.addEventListener('mouseover', () => {
+  no.style.left = Math.random() * 80 + "vw";
+  no.style.top = Math.random() * 80 + "vh";
+});
+</script>
+
+</body>
+</html>
